@@ -1,0 +1,45 @@
+# Newest first. Authors use initials; the name set as `me` in _config.yml is bolded.
+# Optional: url (title link), image (thumbnail), award, links (extra labelled links).
+- title: "CAPER: Mining Executable Segments from Predicate Communities"
+  image: /assets/img/papers/caper.png
+  authors: S Lohiya
+  venue: WSDM 2027
+- title: "REALMS: An AI-Assistant Conversational System for Real-Time Exact Audience Sizing over High-Dimensional Nested Profiles"
+  url: https://arxiv.org/abs/2609.30547
+  image: /assets/img/papers/realms.png
+  authors: H Ma, A Bansal, S Lohiya, S Ranjan
+  venue: IEEE ICDM 2026
+- title: "BioEL: A Comprehensive Python Package for Biomedical Entity Linking"
+  url: https://aclanthology.org/2025.findings-naacl.93/
+  image: /assets/img/papers/bioel-package.png
+  authors: P Bathala, C Ye, B Nursal, S Lohiya, D Kartchner, CS Mitchell
+  venue: Findings of NAACL 2025
+  links:
+    - label: Code
+      url: https://github.com/pathology-dynamics/biomedical-entity-linking
+- title: A Comprehensive Evaluation of Biomedical Entity Linking Models
+  url: https://aclanthology.org/2023.emnlp-main.893/
+  image: /assets/img/papers/bioel.png
+  authors: D Kartchner, J Deng, S Lohiya, T Kopparthi, P Bathala, D Domingo-Fernández, CS Mitchell
+  venue: EMNLP 2023
+- title: "BioSift: A Dataset for Filtering Biomedical Abstracts for Drug Repurposing and Clinical Meta-Analysis"
+  url: https://dl.acm.org/doi/10.1145/3539618.3591897
+  image: /assets/img/papers/biosift.png
+  authors: D Kartchner, I Al-Hussaini, H Turner, J Deng, S Lohiya, P Bathala, CS Mitchell
+  venue: SIGIR 2023
+- title: "MARBLER: An Open Platform for Standardized Evaluation of Multi-Robot Reinforcement Learning Algorithms"
+  url: https://ieeexplore.ieee.org/document/10416792
+  image: /assets/img/papers/marbler.png
+  authors: R Torbati, S Lohiya, S Singh, MS Nigam, H Ravichandar
+  venue: MRS 2023
+  award: Best Paper Award
+  links:
+    - label: arXiv
+      url: https://arxiv.org/abs/2307.03891
+    - label: Code
+      url: https://github.com/GT-STAR-Lab/MARBLER
+- title: Joint Completion and Alignment of Multilingual Knowledge Graphs
+  url: https://aclanthology.org/2022.emnlp-main.817/
+  image: /assets/img/papers/alignkgc.png
+  authors: S Chakrabarti, H Singh, S Lohiya, P Jain, Mausam
+  venue: EMNLP 2022

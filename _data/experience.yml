@@ -1,0 +1,44 @@
+# Newest first. The description shows when the row is hovered (always shown on touch screens).
+# Rows with `more: true` stay hidden until "Show more" is clicked.
+- dates: 2024 – present
+  org: Adobe
+  role: Senior Machine Learning Engineer, Enterprise AI
+  logo: /assets/img/logos/adobe.png
+  description: Led architecture and development of CX Enterprise Coworker's agent harness and cloud runtime, used by 3,500+ enterprises
+- dates: 2023
+  org: Amazon
+  role: Applied Scientist Intern
+  logo: /assets/img/logos/amazon.png
+  description: Built scalable multimodal systems for automated item mapping in Amazon's product catalog
+- dates: 2023
+  org: Adobe
+  role: Machine Learning Engineer Intern
+  logo: /assets/img/logos/adobe.png
+  description: Developed a generative AI system for scalable, automated generation of KPI-optimized personalized marketing content
+- dates: 2022 – 2023
+  org: Georgia Tech
+  role: Graduate Research Assistant, Pathology Dynamics Lab
+  logo: /assets/img/logos/gatech.png
+  description: Surveyed biomedical entity linking models and built a benchmark of uniformly formatted datasets; built zero-shot classifiers that filter biomedical abstracts for drug repurposing
+- dates: 2021 – 2022
+  org: IIT Bombay
+  role: Undergraduate Research Assistant, Bachelor's Thesis
+  logo: /assets/img/logos/iitb.png
+  description: AlignKGC, a framework that jointly learns knowledge graph completion and entity and relation alignment to transfer knowledge across multilingual knowledge graphs
+- dates: 2021
+  org: AB InBev
+  role: Data Scientist Intern
+  logo: /assets/img/logos/abinbev.png
+  description: Forecast accounts receivable for the Mexico region with the Global Operations Analytics team, delivering $40M+ in working-capital benefits
+- dates: 2020
+  org: Unacademy
+  more: true
+  role: Course Assistant
+  logo: /assets/img/logos/unacademy.png
+  description: Planned the course map and created content for a data structures and algorithms course for GATE aspirants
+- dates: 2020
+  org: Avrio Energy
+  more: true
+  role: Python Developer Intern
+  logo: /assets/img/logos/avrio.png
+  description: Designed the Django schema, models and APIs for v1 of the Outlet Manager Android app

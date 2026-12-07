@@ -1,0 +1,27 @@
+first_name: Shubham
+last_name: Lohiya
+photo: /assets/img/profile.jpg
+
+# Markdown is allowed: [text](url), **bold**, *italic*.
+intro: >-
+  I'm a Senior Machine Learning Engineer at [Adobe](https://business.adobe.com/), where I lead agentic orchestration for CX Enterprise Coworker, an agent platform used by 3,500+ enterprises.
+  I received my Master's in Computer Science from [Georgia Tech](https://www.cc.gatech.edu/) and a Bachelor of Technology in Mechanical Engineering with Minors in Computer Science and AI from [IIT Bombay](https://www.iitb.ac.in/).<br>
+  My interests span agent systems, reinforcement learning and LLM post-training, and knowledge-grounded NLP.
+
+# Shown as text links under the intro and as icons in the footer (Font Awesome 6 class names).
+links:
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/lohiya-shubham/
+    icon: fa-brands fa-linkedin
+  - label: Google Scholar
+    url: https://scholar.google.com/citations?user=UEZIZVcAAAAJ&hl=en
+    icon: fa-brands fa-google-scholar
+  - label: GitHub
+    url: https://github.com/shubhlohiya
+    icon: fa-brands fa-github
+  - label: X
+    url: https://x.com/shubhlohiya
+    icon: fa-brands fa-x-twitter
+  - label: Email
+    url: mailto:shubhlohiya.14@gmail.com
+    icon: fa-solid fa-envelope

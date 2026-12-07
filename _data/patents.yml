@@ -1,0 +1,10 @@
+# Newest first. Add `url` once the application is published.
+- title: Database Audience Estimation System
+  image: /assets/img/papers/patent-audience-estimation.png
+  authors: S Lohiya, A Bansal, H Ma, S Ranjan
+  status: U.S. App. 19/214,487, filed May 2025
+- title: Machine Learning Systems and Techniques for Audience-Targeted Content Generation
+  url: https://patents.google.com/patent/US20250225375A1/en
+  image: /assets/img/papers/patent-content-generation.png
+  authors: S Lohiya, MY Meghanath, V Sankar, L Maykot, DD Basu, D Pai
+  status: US 2025/0225375 A1, filed Jan 2024

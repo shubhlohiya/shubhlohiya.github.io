@@ -1,0 +1,167 @@
+---
+layout: null
+---
+{%- assign p = site.data.profile -%}
+{%- capture me_bold -%}<strong>{{ site.me }}</strong>{%- endcapture -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <meta property="og:title" content="{{ site.title }}">
+  <meta property="og:description" content="{{ site.description }}">
+  <meta property="og:image" content="{{ site.url }}{{ p.photo }}">
+  <meta property="og:url" content="{{ site.url }}/">
+  <link rel="canonical" href="{{ site.url }}/">
+  <link rel="icon" href="{{ p.photo }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap nav-row">
+      <a class="nav-name" href="#top"><b>{{ p.first_name }}</b> {{ p.last_name }}</a>
+      <div class="nav-links">
+        <a href="#news">News</a>
+        <a href="#experience">Experience</a>
+        <a href="#publications">Publications</a>
+        <a href="#teaching">Teaching</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap" id="top">
+    <div class="intro">
+      <img class="photo" src="{{ p.photo }}" alt="{{ p.first_name }} {{ p.last_name }}" width="210" height="210">
+      <div>
+        <h1 class="title"><b>{{ p.first_name }}</b> {{ p.last_name }}</h1>
+        {{ p.intro | markdownify }}
+        <div class="links">
+          {%- for l in p.links %}
+          <a href="{{ l.url }}"{% unless l.url contains 'mailto:' %} target="_blank" rel="noopener"{% endunless %}>{{ l.label }}</a>
+          {%- endfor %}
+        </div>
+      </div>
+    </div>
+
+    <section id="news">
+      <h2>News</h2>
+      <div class="news" id="news-list">
+        {%- for n in site.data.news %}
+        <div class="row"><span class="date">{{ n.date }}</span><span>{{ n.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></div>
+        {%- endfor %}
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="timeline" id="timeline">
+        {%- for e in site.data.experience %}
+        <div class="job{% if e.more %} more{% endif %}">
+          <span class="job-dates">{{ e.dates }}</span>
+          <span class="dot"></span>
+          <div class="job-card">
+            <div class="job-dates-mobile">{{ e.dates }}</div>
+            <div class="job-head">
+              {%- if e.logo %}<img src="{{ e.logo }}" alt="" width="22" height="22">{% endif %}
+              <span><strong>{{ e.org }}</strong> <span class="light">·</span> {{ e.role }}</span>
+            </div>
+            {%- if e.description %}
+            <div class="job-desc"><div>{{ e.description | markdownify | remove: '<p>' | remove: '</p>' | strip }}</div></div>
+            {%- endif %}
+          </div>
+        </div>
+        {%- endfor %}
+      </div>
+      {%- assign hidden = site.data.experience | where: "more", true %}
+      {%- if hidden.size > 0 %}
+      <button class="show-more" id="show-more" type="button">Show {{ hidden.size }} more</button>
+      {%- endif %}
+    </section>
+
+    <section id="publications">
+      <h2>Publications</h2>
+      {%- for pub in site.data.publications %}
+      {%- if pub.url %}<a class="pub" href="{{ pub.url }}" target="_blank" rel="noopener">{% else %}<div class="pub">{% endif %}
+        <div class="thumb">{% if pub.image %}<img src="{{ pub.image }}" alt="" loading="lazy">{% endif %}</div>
+        <div>
+          <div class="pub-title">{{ pub.title }}</div>
+          <div class="pub-meta">
+            {{ pub.authors | replace: site.me, me_bold }} · <em>{{ pub.venue }}</em>
+            {%- if pub.award %} · <span class="award">{{ pub.award }}</span>{% endif %}
+            {%- if pub.note %} · {{ pub.note }}{% endif %}
+          </div>
+        </div>
+      {% if pub.url %}</a>{% else %}</div>{% endif %}
+      {%- endfor %}
+
+      <h3>Patents</h3>
+      {%- for pat in site.data.patents %}
+      {%- if pat.url %}<a class="pub" href="{{ pat.url }}" target="_blank" rel="noopener">{% else %}<div class="pub">{% endif %}
+        <div class="thumb">{% if pat.image %}<img src="{{ pat.image }}" alt="" loading="lazy">{% endif %}</div>
+        <div>
+          <div class="pub-title">{{ pat.title }}</div>
+          <div class="pub-meta">{{ pat.authors | replace: site.me, me_bold }} · <em>{{ pat.status }}</em></div>
+        </div>
+      {% if pat.url %}</a>{% else %}</div>{% endif %}
+      {%- endfor %}
+    </section>
+
+    <section id="teaching">
+      <h2>Teaching, Mentoring and Leadership</h2>
+      {%- for t in site.data.teaching %}
+      <div class="row"><span class="date">{{ t.dates }}</span><span>{{ t.role }}{% if t.org %} <span class="light">· {{ t.org }}</span>{% endif %}{% if t.detail %}<br><span class="sub">{{ t.detail | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>{% endif %}</span></div>
+      {%- endfor %}
+    </section>
+
+    <footer>
+      <span>© {{ site.time | date: '%Y' }} {{ p.first_name }} {{ p.last_name }}</span>
+      <span class="footer-icons">
+        {%- for l in p.links %}
+        <a href="{{ l.url }}" title="{{ l.label }}" aria-label="{{ l.label }}"{% unless l.url contains 'mailto:' %} target="_blank" rel="noopener"{% endunless %}><i class="{{ l.icon }}"></i></a>
+        {%- endfor %}
+      </span>
+    </footer>
+  </main>
+  <a class="to-top" id="to-top" href="#top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+
+  <script>
+    // News: show six items and cut the seventh partway so the list visibly continues; fade until scrolled to the end.
+    const news = document.getElementById("news-list");
+    function sizeNews() {
+      const rows = news.querySelectorAll(".row");
+      if (rows.length <= 6) return;
+      const peek = rows[6].offsetHeight * 0.6;
+      news.style.maxHeight = (rows[6].offsetTop - news.offsetTop + peek) + "px";
+      news.style.setProperty("--fade", peek + "px");
+      fadeNews();
+    }
+    function fadeNews() {
+      news.classList.toggle("fade", news.scrollTop + news.clientHeight < news.scrollHeight - 2);
+    }
+    news.addEventListener("scroll", fadeNews, { passive: true });
+    window.addEventListener("resize", sizeNews);
+    document.fonts.ready.then(sizeNews);
+    sizeNews();
+
+    // Back-to-top arrow appears once the intro has scrolled out of view.
+    const toTop = document.getElementById("to-top");
+    const showToTop = () => toTop.classList.toggle("visible", window.scrollY > window.innerHeight * 0.6);
+    window.addEventListener("scroll", showToTop, { passive: true });
+    showToTop();
+
+    // Experience: reveal the older rows.
+    const more = document.getElementById("show-more");
+    if (more) more.addEventListener("click", () => {
+      const open = document.getElementById("timeline").classList.toggle("expanded");
+      more.textContent = open ? "Show less" : more.dataset.label;
+    });
+    if (more) more.dataset.label = more.textContent;
+  </script>
+</body>
+</html>
